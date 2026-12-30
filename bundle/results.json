@@ -1,0 +1,46 @@
+{
+  "source": {
+    "repository_url": "https://github.com/Cornell-RelaxML/quip-sharp",
+    "commit": "1d8f873e9a2a8b86b12bb1064c312c5689b77d98",
+    "license": "GPL-3.0"
+  },
+  "project": "QuIP#",
+  "description": "QuIP# · MetaX C550 | E8P12 权重解码、Hadamard 变换及两层推理。含补丁、可复现输入、离线校验与本机实测记录。限定范围研究版。",
+  "group": "Quantization",
+  "tier": "repeat-local",
+  "execution": "local_on_c550",
+  "snapshot": "2026-12-22",
+  "plan_sha256": null,
+  "original_harness_sha256": "6c8e62c93c2dd6fcb3f7e920f4a2354e4b690f4b07102310dbb389f7dc63889d",
+  "official_e2": false,
+  "official_e3": false,
+  "value": 67.5,
+  "dimensions": [
+    3,
+    3,
+    3,
+    2,
+    2
+  ],
+  "score_kind": "registered",
+  "checks": {
+    "baseline": {
+      "passed": true,
+      "rc": 1,
+      "elements": 0,
+      "max_abs": null
+    },
+    "evidence": {
+      "passed": true,
+      "rc": 0,
+      "elements": 8704,
+      "max_abs": 2.2411346435546875e-05
+    },
+    "repeat": {
+      "passed": true,
+      "rc": 0,
+      "elements": 8704,
+      "max_abs": 1.9550323486328125e-05
+    }
+  }
+}

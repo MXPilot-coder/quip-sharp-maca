@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "project": "quip-sharp",
+  "source": {
+    "repository_url": "https://github.com/Cornell-RelaxML/quip-sharp",
+    "commit": "1d8f873e9a2a8b86b12bb1064c312c5689b77d98",
+    "license": "GPL-3.0"
+  },
+  "archive_sha256": "879c413c74fad01a8e606781d7ecb91f950f67db30bbf1e04e2531965596825d",
+  "after": {
+    "stock": {
+      "lib/codebook/__init__.py": "670cf0d4f80677976f80b511382239f67772c1d86907000f9065f930f189330a",
+      "lib/codebook/latticee8_padded12.py": "af3442929e4dd033f1a9776eab36bea42ba9dd17761a3d0056639f0db7c4e75f",
+      "lib/utils/__init__.py": "dda415bd2b375c47d846c64d6251db5b2d7f8fe74ea7c2b28b544bcbf5f59224",
+      "lib/utils/data_utils.py": "681845fa863e45d387fc56fbfc6d74d62a48346b45ae731eb8182d6a79ade2b1",
+      "lib/utils/matmul_had.py": "3163ac7a687018728ca937a8d34a70183a67fc2b3b81703e71e560eb374c5c3a"
+    },
+    "candidate": {
+      "lib/codebook/__init__.py": "68755cdc330c9f12748632d7e0b23540d8b69face2081f88b217f69085f29a38",
+      "lib/codebook/latticee8_padded12.py": "5fb0ac9647b58daa4a8f16bf2ac91704f199c2fe12ed3b7c2cfd65ac4bbbfe6e",
+      "lib/utils/__init__.py": "6a144023aebd5273ecf19efde9eecef4a380c175523b23a02d82f4bf54425f43",
+      "lib/utils/data_utils.py": "0dadc279424f6f2bff3f41c30a18d6617bf0c32759889b5b1cd586bec95513e1",
+      "lib/utils/matmul_had.py": "cf83f1fe31ba52717dc3d9d6ec176c0661ac108f7a0cb93ea754090af5b5c792"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "probe.py",
+  "marker": "MXP_PROBE_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "c935bac46fa256eb33326272d2ba7219887f4cdeea287c0f33d4e454863b2c59"
+    }
+  ],
+  "cases": [
+    {
+      "id": "baseline",
+      "variant": "stock",
+      "driver": "probe",
+      "seed": 1903,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "ModuleNotFoundError: No module named 'quiptools_cuda'"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "evidence",
+      "variant": "candidate",
+      "driver": "probe",
+      "seed": 1903,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "repeat",
+      "variant": "candidate",
+      "driver": "probe",
+      "seed": 7107,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}
